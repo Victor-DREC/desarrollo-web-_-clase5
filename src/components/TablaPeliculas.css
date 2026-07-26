@@ -1,0 +1,301 @@
+/* ===================================================
+   ESTILOS BASE: Tema Cine / Full Screen (Escritorio)
+   =================================================== */
+.cinema-table {
+  /* Ocupar todo el ancho disponible con márgenes fluidos */
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  
+  border-collapse: separate;
+  border-spacing: 0 10px; /* Separación vertical entre filas */
+  background-color: #0b0b0f; /* Fondo estilo sala de cine a oscuras */
+  color: #e0e0e0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Padding lateral fluido: 2vw (2% del ancho de la pantalla) */
+  padding: 0 max(2vw, 16px); 
+}
+
+.cinema-table thead tr {
+  background: linear-gradient(90deg, #1d1d29 0%, #12121a 100%);
+  color: #e50914; /* Rojo neón / Netflix */
+  text-transform: uppercase;
+  font-size: clamp(0.85rem, 1vw, 1.1rem); /* Tamaño de texto dinámico */
+  letter-spacing: 1.5px;
+}
+
+.cinema-table th, 
+.cinema-table td {
+  /* El padding vertical y horizontal escala dinámicamente */
+  padding: clamp(14px, 1.5vh, 24px) clamp(16px, 2vw, 36px);
+  text-align: left;
+}
+
+/* Distribución proporcional del ancho de las columnas */
+.cinema-table th:nth-child(1), .cinema-table td:nth-child(1) { width: 40%; } /* Título */
+.cinema-table th:nth-child(2), .cinema-table td:nth-child(2) { width: 20%; } /* Género */
+.cinema-table th:nth-child(3), .cinema-table td:nth-child(3) { width: 15%; } /* Views */
+.cinema-table th:nth-child(4), .cinema-table td:nth-child(4) { width: 25%; } /* Director */
+
+.cinema-table tbody tr {
+  background-color: #161622;
+  transition: all 0.25s ease-in-out;
+  border-left: 4px solid transparent;
+}
+
+/* Efecto Hover estilo pantalla de cine iluminada */
+.cinema-table tbody tr:hover {
+  background-color: #202030;
+  transform: scale(1.005); /* Elevación sutil que aprovecha la pantalla ancha */
+  border-left: 5px solid #e50914;
+  box-shadow: 0 8px 25px rgba(229, 9, 20, 0.25);
+}
+
+/* Estilo destacado del título */
+.cinema-table tbody td:first-child {
+  font-weight: 600;
+  color: #ffffff;
+  font-size: clamp(1rem, 1.1vw, 1.3rem);
+}
+
+/* Formato para el contador de vistas (views) */
+.cinema-table tbody td:nth-child(3) {
+  font-family: 'Courier New', Courier, monospace;
+  color: #ffb400; /* Dorado brillante */
+  font-weight: bold;
+  font-size: clamp(0.95rem, 1.05vw, 1.2rem);
+}
+
+
+/* ===================================================
+   RESPONSIVE: Modo Tarjetas para Dispositivos Móviles
+   =================================================== */
+@media screen and (max-width: 768px) {
+  .cinema-table {
+    border-spacing: 0;
+    background-color: transparent;
+    padding: 10px;
+  }
+
+  .cinema-table thead {
+    display: none; /* Ocultamos los encabezados normales */
+  }
+
+  .cinema-table, 
+  .cinema-table tbody, 
+  .cinema-table tr, 
+  .cinema-table td {
+    display: block;
+    width: 100% !important; /* Anula las proporciones de columna en móvil */
+    box-sizing: border-box;
+  }
+
+  /* Tarjeta independiente para cada película */
+  .cinema-table tbody tr {
+    margin-bottom: 16px;
+    background: #161622;
+    border-radius: 10px;
+    padding: 12px 18px;
+    border: 1px solid #2a2a3a;
+    border-left: 5px solid #e50914;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  }
+
+  .cinema-table tbody tr:hover {
+    transform: none; /* Desactiva el escalado horizontal en pantallas táctiles */
+  }
+
+  .cinema-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #262636;
+    font-size: 0.95rem;
+  }
+
+  .cinema-table td:last-child {
+    border-bottom: none;
+  }
+
+  /* Inyección de etiquetas data-label */
+  .cinema-table td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: #9090a8;
+  }
+}
+
+/* ===================================================
+   COLUMNA VIEWS Y BARRA DE PROGRESO DINÁMICA
+   =================================================== */
+
+.views-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+/* Distribución del texto: views a la izquierda, % a la derecha */
+.views-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.views-count {
+  font-family: 'Courier New', Courier, monospace;
+  color: #e0e0e0;
+  font-weight: bold;
+  font-size: clamp(0.85rem, 0.95vw, 1.05rem);
+}
+
+/* Badge del porcentaje */
+.views-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.views-badge.high {
+  color: #00ff88;
+  background-color: rgba(0, 255, 136, 0.1);
+}
+
+.views-badge.low {
+  color: #ff4d4d;
+  background-color: rgba(255, 77, 77, 0.1);
+}
+
+/* Fondo del riel */
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background-color: #242434;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Relleno base de la barra */
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s ease-in-out, background-color 0.3s ease;
+}
+
+/* Color Verde (>= 50%) */
+.progress-bar-fill.high {
+  background: linear-gradient(90deg, #10b981 0%, #00ff88 100%);
+  box-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+}
+
+/* Color Rojo (< 50%) */
+.progress-bar-fill.low {
+  background: linear-gradient(90deg, #ef4444 0%, #ff4d4d 100%);
+  box-shadow: 0 0 8px rgba(255, 77, 77, 0.5);
+}
+
+/* Ajustes de hover para resaltar intensidad */
+.cinema-table tbody tr:hover .progress-bar-fill.high {
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.8);
+}
+
+.cinema-table tbody tr:hover .progress-bar-fill.low {
+  box-shadow: 0 0 12px rgba(255, 77, 77, 0.8);
+}
+
+/* Adaptación para pantallas móviles */
+@media screen and (max-width: 768px) {
+  .views-cell {
+    align-items: stretch;
+    max-width: 65%;
+  }
+}
+
+/* ===================================================
+   BOTONES DE ACCIÓN (EDITAR / ELIMINAR)
+   =================================================== */
+
+/* Contenedor flexible para alinear ambos botones */
+.actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Estilo base de los botones */
+.btn-action {
+  background-color: transparent;
+  border: 1px solid transparent;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  outline: none;
+}
+
+/* --- BOTÓN EDITAR (Azul / Cian neón) --- */
+.btn-edit {
+  color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.btn-edit:hover {
+  background-color: #38bdf8;
+  color: #0b0b0f;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-edit:active {
+  transform: translateY(0);
+}
+
+/* --- BOTÓN ELIMINAR (Rojo neón) --- */
+.btn-delete {
+  color: #f87171;
+  background-color: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.25);
+}
+
+.btn-delete:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+  transform: translateY(-1px);
+}
+
+.btn-delete:active {
+  transform: translateY(0);
+}
+
+
+/* ===================================================
+   AJUSTE RESPONSIVE (CELULARES)
+   =================================================== */
+@media screen and (max-width: 768px) {
+  .actions-cell {
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .btn-action {
+    padding: 8px 14px; /* Un poco más amplio para facilitar el toque táctil */
+    font-size: 0.9rem;
+  }
+}

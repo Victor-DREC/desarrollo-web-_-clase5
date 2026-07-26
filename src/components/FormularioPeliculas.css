@@ -1,0 +1,139 @@
+/* Card Contenedor Principal */
+.formulario-card {
+  max-width: 550px;
+  margin: 2rem auto;
+  background-color: #1a1d24;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border: 1px solid #2e3440;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #e5e9f0;
+}
+
+/* Header */
+.formulario-header {
+  padding: 1.5rem 2rem;
+  background-color: #16181d;
+  border-bottom: 1px solid #2e3440;
+}
+
+.formulario-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.formulario-subtitulo {
+  font-size: 0.85rem;
+  color: #8892b0;
+  display: block;
+  margin-top: 4px;
+}
+
+/* Body del Formulario */
+.formulario-body {
+  padding: 2rem;
+}
+
+.formulario-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Grupos de Inputs */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #d8dee9;
+}
+
+/* Inputs y Selects */
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #3b4252;
+  background-color: #2e3440;
+  color: #ffffff;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: #6c7a96;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #e50914; /* Rojo estilo streaming */
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2);
+}
+
+/* Estado de Error */
+.form-group input.input-error {
+  border-color: #ff5555;
+}
+
+.mensaje-error {
+  color: #ff5555;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Botones de Acción */
+.formulario-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #2e3440;
+}
+
+.formulario-acciones button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.1s ease, background-color 0.2s ease;
+}
+
+.formulario-acciones button:active {
+  transform: scale(0.98);
+}
+
+/* Botón Guardar */
+.btn-guardar {
+  background-color: #e50914;
+  color: #ffffff;
+}
+
+.btn-guardar:hover {
+  background-color: #f6121d;
+}
+
+/* Botón Cancelar */
+.btn-cancelar {
+  background-color: transparent;
+  color: #d8dee9;
+  border: 1px solid #4c566a !important;
+}
+
+.btn-cancelar:hover {
+  background-color: #2e3440;
+  color: #ffffff;
+}
